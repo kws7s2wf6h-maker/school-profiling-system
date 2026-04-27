@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h1>🏫 School Profiling System</h1>
+    <div>
+        {% if not is_self %}
+            <a href="/">Dashboard</a>
+            <a href="/employees">Employees</a>
+            <a href="/add">Add Employee</a>
+        {% endif %}
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h2>Employee Profile</h2>
+
+    <div class="profile-card">
+        <h3>{{ emp.last_name }}, {{ emp.first_name }} {{ emp.middle_name }}</h3>
+
+        <p><strong>Employee ID:</strong> {{ emp.employee_id }}</p>
+        <p><strong>Birthdate:</strong> {{ emp.birthdate }}</p>
+        <p><strong>Gender:</strong> {{ emp.gender }}</p>
+        <p><strong>Contact:</strong> {{ emp.contact_number }}</p>
+        <p><strong>Email:</strong> {{ emp.email }}</p>
+        <p><strong>Address:</strong> {{ emp.address }}</p>
+
+        <hr>
+
+        <p><strong>Position:</strong> {{ emp.position }}</p>
+        <p><strong>Department:</strong> {{ emp.department }}</p>
+        <p><strong>Status:</strong> {{ emp.employment_status }}</p>
+        <p><strong>Date Hired:</strong> {{ emp.date_hired }}</p>
+
+        <hr>
+
+        <p><strong>Highest Education:</strong> {{ emp.highest_education }}</p>
+        <p><strong>Degree:</strong> {{ emp.degree }}</p>
+        <p><strong>Major:</strong> {{ emp.major }}</p>
+        <p><strong>School:</strong> {{ emp.school }}</p>
+        <p><strong>Year Graduated:</strong> {{ emp.year_graduated }}</p>
+
+        {% if emp.non_ed_units_date %}
+        <p><strong>Education Units Date:</strong> {{ emp.non_ed_units_date }}</p>
+        {% endif %}
+
+        {% if emp.non_ed_units_count %}
+        <p><strong>Education Units:</strong> {{ emp.non_ed_units_count }}</p>
+        {% endif %}
+
+        <hr>
+
+        <p><strong>Certifications:</strong> {{ emp.certifications }}</p>
+        <p><strong>Trainings:</strong> {{ emp.trainings }}</p>
+        <p><strong>Eligibility:</strong> {{ emp.eligibility }}</p>
+
+        <div class="form-actions">
+            <a href="/edit/{{ emp.id }}" class="btn">Edit Profile</a>
+
+            {% if not is_self %}
+            <a href="/employees" class="btn btn-secondary">Back</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

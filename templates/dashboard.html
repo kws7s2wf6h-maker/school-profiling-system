@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - School Profiling System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h1>🏫 School Profiling System</h1>
+        <div>
+            <a href="/">Dashboard</a>
+            <a href="/employees">Employees</a>
+            <a href="/add">Add Employee</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Dashboard</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Total Employees</h3>
+                <p>{{ total }}</p>
+            </div>
+            <div class="card">
+                <h3>Total Teachers</h3>
+                <p>{{ teachers }}</p>
+            </div>
+            <div class="card">
+                <h3>With Master's Degree</h3>
+                <p>{{ with_masters }}</p>
+            </div>
+            <div class="card">
+                <h3>With Doctorate</h3>
+                <p>{{ with_doctorate }}</p>
+            </div>
+            <div class="card">
+                <h3>With Bachelor's Degree</h3>
+                <p>{{ with_bachelor }}</p>
+            </div>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filter-box">
+            <h3>Filter Employees</h3>
+            <form method="GET" action="/" class="filter-form">
+                <div class="form-group">
+                    <label>Position</label>
+                    <select name="position">
+                        <option value="">-- All --</option>
+                        <option value="Teacher" {% if selected_position == 'Teacher' %}selected{% endif %}>Teacher</option>
+                        <option value="Department Head" {% if selected_position == 'Department Head' %}selected{% endif %}>Department Head</option>
+                        <option value="Principal" {% if selected_position == 'Principal' %}selected{% endif %}>Principal</option>
+                        <option value="Admin Staff" {% if selected_position == 'Admin Staff' %}selected{% endif %}>Admin Staff</option>
+                        <option value="Guidance Counselor" {% if selected_position == 'Guidance Counselor' %}selected{% endif %}>Guidance Counselor</option>
+                        <option value="Librarian" {% if selected_position == 'Librarian' %}selected{% endif %}>Librarian</option>
+                        <option value="Nurse" {% if selected_position == 'Nurse' %}selected{% endif %}>Nurse</option>
+                        <option value="Security Guard" {% if selected_position == 'Security Guard' %}selected{% endif %}>Security Guard</option>
+                        <option value="Janitor" {% if selected_position == 'Janitor' %}selected{% endif %}>Janitor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <select name="department">
+                        <option value="">-- All --</option>
+                        {% for dept in departments %}
+                        <option value="{{ dept }}" {% if selected_department == dept %}selected{% endif %}>{{ dept }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Employment Status</label>
+                    <select name="status">
+                        <option value="">-- All --</option>
+                        <option value="Permanent" {% if selected_status == 'Permanent' %}selected{% endif %}>Permanent</option>
+                        <option value="Temporary" {% if selected_status == 'Temporary' %}selected{% endif %}>Temporary</option>
+                        <option value="Contractual" {% if selected_status == 'Contractual' %}selected{% endif %}>Contractual</option>
+                        <option value="Part-time" {% if selected_status == 'Part-time' %}selected{% endif %}>Part-time</option>
+                        <option value="Retired" {% if selected_status == 'Retired' %}selected{% endif %}>Retired</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Highest Education</label>
+                    <select name="education">
+                        <option value="">-- All --</option>
+                        <option value="Bachelor's Degree" {% if selected_education == "Bachelor's Degree" %}selected{% endif %}>Bachelor's Degree</option>
+                        <option value="Master's Degree" {% if selected_education == "Master's Degree" %}selected{% endif %}>Master's Degree</option>
+                        <option value="Doctorate" {% if selected_education == 'Doctorate' %}selected{% endif %}>Doctorate</option>
+                        <option value="Vocational" {% if selected_education == 'Vocational' %}selected{% endif %}>Vocational</option>
+                        <option value="High School" {% if selected_education == 'High School' %}selected{% endif %}>High School</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button type="submit" class="btn">Apply Filter</button>
+                    <a href="/" class="btn btn-secondary">Clear</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- FILTER RESULTS -->
+        {% if selected_position or selected_department or selected_status or selected_education %}
+        <div class="filter-results">
+            <h3>Filter Results ({{ filtered|length }} found)</h3>
+            {% if filtered %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Position</th>
+                        <th>Department</th>
+                        <th>Highest Education</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emp in filtered %}
+                    <tr>
+                        <td>{{ emp.employee_id }}</td>
+                        <td>{{ emp.last_name }}, {{ emp.first_name }}</td>
+                        <td>{{ emp.position }}</td>
+                        <td>{{ emp.department }}</td>
+                        <td>{{ emp.highest_education }}</td>
+                        <td>{{ emp.employment_status }}</td>
+                        <td>
+                            <a href="/employee/{{ emp.id }}" class="btn btn-small">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+                <p class="empty">No employees match the selected filters.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="quick-links">
+            <h2>Quick Actions</h2>
+            <a href="/export-csv" class="btn">⬇ Export CSV</a>
+            <a href="/add" class="btn">+ Add New Employee</a>
+            <a href="/employees" class="btn btn-secondary">View All Employees</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

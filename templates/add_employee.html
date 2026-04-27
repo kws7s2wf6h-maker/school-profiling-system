@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee - School Profiling System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h1>🏫 School Profiling System</h1>
+        <div>
+            <a href="/">Dashboard</a>
+            <a href="/employees">Employees</a>
+            <a href="/add">Add Employee</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Add New Employee</h2>
+
+        <form method="POST" action="/add" class="employee-form">
+
+            <div class="form-section">
+                <h3>Personal Information</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" name="first_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" name="last_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Middle Name</label>
+                        <input type="text" name="middle_name">
+                    </div>
+                    <div class="form-group">
+                        <label>Birthdate</label>
+                        <input type="date" name="birthdate">
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select name="gender">
+                            <option value="">-- Select --</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="text" name="contact_number">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Address</label>
+                        <input type="text" name="address">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Employment Information</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Employee ID *</label>
+                        <input type="text" name="employee_id" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Position</label>
+                        <select name="position">
+                            <option value="">-- Select --</option>
+                            <option value="Teacher">Teacher</option>
+                            <option value="Department Head">Department Head</option>
+                            <option value="Principal">Principal</option>
+                            <option value="Admin Staff">Admin Staff</option>
+                            <option value="Guidance Counselor">Guidance Counselor</option>
+                            <option value="Librarian">Librarian</option>
+                            <option value="Nurse">Nurse</option>
+                            <option value="Security Guard">Security Guard</option>
+                            <option value="Janitor">Janitor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text" name="department" placeholder="e.g. Science, Math, English">
+                    </div>
+                    <div class="form-group">
+                        <label>Employment Status</label>
+                        <select name="employment_status">
+                            <option value="">-- Select --</option>
+                            <option value="Permanent">Permanent</option>
+                            <option value="Temporary">Temporary</option>
+                            <option value="Contractual">Contractual</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Retired">Retired</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date Hired</label>
+                        <input type="date" name="date_hired">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Educational Background</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Highest Education</label>
+                        <select name="highest_education">
+                            <option value="">-- Select --</option>
+                            <option value="Bachelor's Degree">Bachelor's Degree</option>
+                            <option value="Master's Degree">Master's Degree</option>
+                            <option value="Doctorate">Doctorate</option>
+                            <option value="Vocational">Vocational</option>
+                            <option value="High School">High School</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Degree</label>
+                        <input type="text" name="degree" placeholder="e.g. Bachelor of Secondary Education">
+                    </div>
+                    <div class="form-group">
+                        <label>Major</label>
+                        <input type="text" name="major" placeholder="e.g. Mathematics, English">
+                    </div>
+                    <div class="form-group">
+                        <label>School/University</label>
+                        <input type="text" name="school">
+                    </div>
+                    <div class="form-group">
+                        <label>Year Graduated</label>
+                        <input type="text" name="year_graduated" placeholder="e.g. 2015">
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="non_ed_check" onchange="toggleNonEd()">
+                            Not an Education Graduate
+                        </label>
+                    </div>
+                    <div class="form-group" id="non_ed_box" style="display:none;">
+                        <label>Date Education Units Taken</label>
+                        <input type="text" name="non_ed_units_date" placeholder="e.g. June 2018 - March 2019">
+                    </div>
+                    <div class="form-group" id="non_ed_units" style="display:none;">
+                        <label>Number of Education Units Taken</label>
+                        <input type="text" name="non_ed_units_count" placeholder="e.g. 18 units">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Qualifications</h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Certifications</label>
+                        <textarea name="certifications" rows="3" placeholder="e.g. LET Passer, TESDA NC II"></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Trainings Attended</label>
+                        <textarea name="trainings" rows="3" placeholder="e.g. Child Protection Training 2023"></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Eligibility</label>
+                        <textarea name="eligibility" rows="2" placeholder="e.g. Civil Service Professional"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/employees" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn">Save Employee</button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+    function toggleNonEd() {
+        const checked = document.getElementById('non_ed_check').checked;
+        document.getElementById('non_ed_box').style.display = checked ? 'block' : 'none';
+        document.getElementById('non_ed_units').style.display = checked ? 'block' : 'none';
+    }
+    </script>
+
+</body>
+</html>
